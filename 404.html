@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://smule.tailb22a42.ts.net http://127.0.0.1:8471 http://127.0.0.1:8473; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Filmottak – Rebel Robotics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Cpath d='M16 23V9m-6 6 6-6 6 6' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <span class="brand">Rebel Robotics</span>
+  <span class="product">Filmottak</span>
+</header>
+
+<main>
+  <section class="card" data-view="sjekker">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="muted center">Kobler til mottaket …</p>
+  </section>
+
+  <section class="card" data-view="forside" hidden>
+    <h1>Send filer til Rebel Robotics</h1>
+    <p>Her kan kunder sende store eller fortrolige filer til oss. Bruk lenken du har fått, for eksempel <span class="mono">filer.rebelrobotics.no/firmanavn</span>.</p>
+  </section>
+
+  <section class="card" data-view="stengt" hidden>
+    <div class="badge badge-closed" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h1>Filopplasting er p.t. ikke åpen</h1>
+    <p>Mottaket er stengt akkurat nå. Ta kontakt med Håvard Halvorsen i Rebel Robotics på telefon <a href="tel:+4798859477">988 59 477</a>, så åpner han det.</p>
+    <button type="button" class="button secondary" data-action="prov-igjen">Prøv igjen</button>
+  </section>
+
+  <section class="card" data-view="ukjent" hidden>
+    <h1>Denne lenken er ikke i bruk</h1>
+    <p>Sjekk at adressen er skrevet riktig, eller ta kontakt med Håvard Halvorsen i Rebel Robotics på telefon <a href="tel:+4798859477">988 59 477</a>.</p>
+  </section>
+
+  <section class="card" data-view="innlogging" hidden>
+    <h1>Send filer til Rebel Robotics</h1>
+    <p class="muted">Skriv passordet du har fått.</p>
+    <form class="login" data-form="innlogging" novalidate>
+      <label for="passord">Passord</label>
+      <div class="login-row">
+        <input id="passord" name="passord" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+        <button type="submit" class="button">Fortsett</button>
+      </div>
+      <p class="error" data-slot="innloggingsfeil" role="alert" hidden></p>
+    </form>
+    <div class="notice" data-slot="notis"></div>
+  </section>
+
+  <section class="card wide" data-view="opplasting" hidden>
+    <div class="heading-row">
+      <h1>Send filer til Rebel Robotics</h1>
+      <span class="muted" data-slot="kunde"></span>
+    </div>
+    <div class="notice" data-slot="notis"></div>
+
+    <div class="dropzone" data-slot="slippsone" tabindex="0" role="button" aria-label="Velg filer å sende">
+      <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <p class="dropzone-title">Dra filer eller mapper hit</p>
+      <p class="muted">eller</p>
+      <div class="dropzone-buttons">
+        <button type="button" class="button" data-action="velg-filer">Velg filer</button>
+        <button type="button" class="button secondary" data-action="velg-mappe">Velg en mappe</button>
+      </div>
+      <input type="file" multiple hidden data-slot="filvelger">
+      <input type="file" multiple webkitdirectory hidden data-slot="mappevelger">
+    </div>
+
+    <div class="total" data-slot="total" hidden>
+      <div class="total-head">
+        <strong>Totalt</strong>
+        <span data-slot="total-tekst"></span>
+      </div>
+      <div class="bar"><div class="bar-fill" data-slot="total-bar"></div></div>
+      <p class="muted small" data-slot="total-fart" aria-live="polite"></p>
+    </div>
+
+    <div class="summary" data-slot="oppsummering" role="status" hidden></div>
+
+    <ol class="files" data-slot="filer"></ol>
+    <p class="muted small" data-slot="gjenoppta" hidden>Lukkes siden før alt er sendt, kan du dra de samme filene inn igjen senere. De fortsetter der de slapp.</p>
+  </section>
+</main>
+
+<template data-template="notis">
+  <svg class="notice-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  <div>
+    <p><strong>Du ser ikke filene etter at de er sendt.</strong> Det er med vilje. Filene går rett til Rebel Robotics, og ingen kan se eller hente dem herfra, heller ikke du.</p>
+    <p>Når en fil har fått grønn hake og står som <strong>Mottatt</strong>, er hele filen kommet fram. Da trenger du ikke sende den igjen.</p>
+  </div>
+</template>
+
+<template data-template="fil">
+  <li class="file">
+    <div class="file-head">
+      <span class="file-name"></span>
+      <span class="file-state"></span>
+    </div>
+    <div class="bar small-bar"><div class="bar-fill"></div></div>
+    <div class="file-progress muted small"></div>
+  </li>
+</template>
+</body>
+</html>
