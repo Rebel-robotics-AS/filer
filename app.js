@@ -1,12 +1,12 @@
 // Filmottak: a customer opens filer.rebelrobotics.no/<customer>, writes the
-// password and drops files. The files go straight to the receiver on Håvard's
-// machine (through Tailscale Funnel); this page is static and holds no
-// passwords. When the receiver does not answer, the page says the upload is
-// closed.
+// password and drops files. The files go straight to the receiver at
+// mottak.rebelrobotics.no (Rebel Robotics' server, which encrypts them on
+// arrival); this page is static and holds no passwords. When the receiver
+// does not answer, the page says the upload is closed.
 "use strict";
 
 (() => {
-  const PUBLIC_API = "https://smule.tailb22a42.ts.net";
+  const PUBLIC_API = "https://mottak.rebelrobotics.no";
   const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const API = isLocal ? new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8471" : PUBLIC_API;
   const CHUNK = 8 * 1024 * 1024;
